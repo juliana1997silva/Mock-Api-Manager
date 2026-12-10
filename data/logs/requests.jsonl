@@ -28,3 +28,5 @@
 {"at":"2026-12-10T10:53:31.713Z","endpointId":"avaliar","method":"POST","path":"/api/crm/voucher/evaluate","scenario":"success","statusCode":200,"contentType":"application/json; charset=utf-8","durationMs":3}
 {"at":"2026-12-10T22:04:30.600Z","endpointId":"clientes","method":"POST","path":"/api-mdm-facade/v1/items/:identifier","scenario":"success","statusCode":200,"contentType":"application/json; charset=utf-8","durationMs":1378}
 {"at":"2026-12-10T22:04:55.308Z","endpointId":"token","method":"POST","path":"/as/token.oauth2","scenario":"success","statusCode":200,"contentType":"application/json; charset=utf-8","durationMs":1310}
+{"at":"2026-12-10T22:05:19.157Z","endpointId":"disponivel","method":"POST","path":"/api/crm/voucher/available","scenario":"success","statusCode":200,"contentType":"application/json; charset=utf-8","durationMs":1416}
+{"at":"2026-12-10T22:05:28.073Z","endpointId":"disponivel","method":"POST","path":"/api/crm/voucher/available","scenario":"error","statusCode":400,"contentType":"application/json; charset=utf-8","durationMs":1687}
