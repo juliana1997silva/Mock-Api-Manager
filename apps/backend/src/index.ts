@@ -6,8 +6,8 @@ import crypto from "node:crypto";
 
 const app = express();
 const PORT = Number(process.env.PORT || 4000);
-const HOST = process.env.HOST || "127.0.0.1";
-const ROOT = path.resolve(process.cwd(), "../../data");
+const HOST = process.env.HOST || "0.0.0.0";
+const ROOT = process.env.DATA_DIR || path.resolve(process.cwd(), "../../data");
 const ENDPOINTS_DIR = path.join(ROOT, "endpoints");
 const LOGS_DIR = path.join(ROOT, "logs");
 
