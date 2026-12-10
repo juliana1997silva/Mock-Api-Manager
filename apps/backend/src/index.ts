@@ -114,7 +114,7 @@ async function atomicWrite(file: string, content: string) {
 
 async function saveConfig(config: EndpointConfig) {
   await writeFile(
-    `${endpointDir(config.name)}/config.json`,
+    `${endpointDir(config.id)}/config.json`,
     JSON.stringify(config, null, 2),
   );
 }
