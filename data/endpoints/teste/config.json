@@ -1,6 +1,6 @@
 {
   "id": "teste",
-  "name": "TESTE",
+  "name": "TESTE002",
   "method": "GET",
   "path": "/api/teste",
   "description": "TESTE",
@@ -24,5 +24,13 @@
     }
   },
   "createdAt": "2026-12-10T18:56:11.979Z",
-  "updatedAt": "2026-12-10T18:56:11.979Z"
+  "updatedAt": "2026-12-10T19:02:41.898Z",
+  "responseBodies": {
+    "success": {
+      "message": "Sucesso TESTE"
+    },
+    "error": {
+      "message": "Erro simulado TESTE"
+    }
+  }
 }
