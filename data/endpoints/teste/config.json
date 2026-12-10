@@ -1,9 +1,9 @@
 {
-  "id": "endpoiint-teste",
-  "name": "Endpoiint Teste",
+  "id": "teste",
+  "name": "TESTE",
   "method": "GET",
-  "path": "/apiteste",
-  "description": "teste",
+  "path": "/api/teste",
+  "description": "TESTE",
   "active": true,
   "defaultScenario": "success",
   "responses": {
@@ -23,6 +23,6 @@
       "delay": 30000
     }
   },
-  "createdAt": "2026-12-10T18:42:26.908Z",
-  "updatedAt": "2026-12-10T18:42:26.908Z"
+  "createdAt": "2026-12-10T18:56:11.979Z",
+  "updatedAt": "2026-12-10T18:56:11.979Z"
 }
