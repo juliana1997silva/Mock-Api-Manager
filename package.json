@@ -1,0 +1,10 @@
+{
+  "name": "mock-api-manager",
+  "private": true,
+  "workspaces": ["apps/backend", "apps/frontend"],
+  "scripts": {
+    "dev": "concurrently \"npm run dev -w apps/backend\" \"npm run dev -w apps/frontend\"",
+    "build": "npm run build -w apps/backend && npm run build -w apps/frontend"
+  },
+  "devDependencies": { "concurrently": "^9.1.2" }
+}
