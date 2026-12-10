@@ -8,6 +8,7 @@ import {
   writeFile,
   deleteFile,
   deleteDirectory,
+  appendFile,
 } from "./githubStorage";
 
 const app = express();
@@ -105,18 +106,18 @@ async function saveConfig(config: EndpointConfig) {
   );
 }
 
+
 async function logRequest(entry: Record<string, unknown>) {
   try {
     const file = "logs/requests.jsonl";
-    const previous = await readFile(file);
-
     const line = JSON.stringify(entry) + "\n";
 
-    await writeFile(file, (previous || "") + line);
+    await appendFile(file, line);
   } catch (error) {
     console.error("Erro ao salvar log:", error);
   }
 }
+
 
 function normalizePath(value: string) {
   if (!value.startsWith("/")) value = `/${value}`;

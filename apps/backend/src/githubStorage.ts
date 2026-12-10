@@ -1,12 +1,10 @@
-
-const OWNER = process.env.GITHUB_OWNER!;
-const REPO = process.env.GITHUB_REPO!;
+const OWNER = process.env.GITHUB_OWNER || "";
+const REPO = process.env.GITHUB_REPO || "";
 const BRANCH = process.env.GITHUB_BRANCH || "mock-data";
 const DATA_DIR = process.env.GITHUB_DATA_DIR || "data";
-const TOKEN = process.env.GITHUB_TOKEN!;
+const TOKEN = process.env.GITHUB_TOKEN || "";
 
-const BASE_URL =
-  `https://api.github.com/repos/${OWNER}/${REPO}/contents`;
+const BASE_URL = `https://api.github.com/repos/${OWNER}/${REPO}/contents`;
 
 type GitHubFile = {
   name: string;
@@ -33,18 +31,12 @@ function validatePath(filePath: string) {
 function urlFor(filePath: string) {
   const fullPath = `${DATA_DIR}/${validatePath(filePath)}`;
 
-  const encoded = fullPath
-    .split("/")
-    .map(encodeURIComponent)
-    .join("/");
+  const encoded = fullPath.split("/").map(encodeURIComponent).join("/");
 
   return `${BASE_URL}/${encoded}`;
 }
 
-async function request(
-  url: string,
-  options: RequestInit = {},
-) {
+async function request(url: string, options: RequestInit = {}) {
   if (!TOKEN || !OWNER || !REPO) {
     throw new Error("Configurações do GitHub ausentes");
   }
@@ -70,14 +62,12 @@ export async function readFile(filePath: string) {
   if (response.status === 404) return null;
 
   if (!response.ok) {
-    throw new Error(
-      `Erro ao ler arquivo no GitHub: ${response.status}`,
-    );
+    throw new Error(`Erro ao ler arquivo no GitHub: ${response.status}`);
   }
 
   const file = await response.json();
 
-  if (!file.content) {
+  if (typeof file.content !== "string") {
     throw new Error(`Conteúdo indisponível: ${filePath}`);
   }
 
@@ -87,14 +77,9 @@ export async function readFile(filePath: string) {
 export async function listDirectory(directory = "") {
   const base = DATA_DIR;
 
-  const fullPath = directory
-    ? `${base}/${validatePath(directory)}`
-    : base;
+  const fullPath = directory ? `${base}/${validatePath(directory)}` : base;
 
-  const encoded = fullPath
-    .split("/")
-    .map(encodeURIComponent)
-    .join("/");
+  const encoded = fullPath.split("/").map(encodeURIComponent).join("/");
 
   const response = await request(
     `${BASE_URL}/${encoded}?ref=${encodeURIComponent(BRANCH)}`,
@@ -103,9 +88,7 @@ export async function listDirectory(directory = "") {
   if (response.status === 404) return [];
 
   if (!response.ok) {
-    throw new Error(
-      `Erro ao listar diretório no GitHub: ${response.status}`,
-    );
+    throw new Error(`Erro ao listar diretório no GitHub: ${response.status}`);
   }
 
   const files = await response.json();
@@ -117,10 +100,7 @@ export async function listDirectory(directory = "") {
   return files as GitHubFile[];
 }
 
-export async function writeFile(
-  filePath: string,
-  content: string,
-) {
+export async function writeFile(filePath: string, content: string) {
   const url = urlFor(filePath);
 
   // Consulta o SHA atual para criar ou atualizar.
@@ -134,9 +114,7 @@ export async function writeFile(
     const current = await currentResponse.json();
     sha = current.sha;
   } else if (currentResponse.status !== 404) {
-    throw new Error(
-      `Erro ao consultar arquivo: ${currentResponse.status}`,
-    );
+    throw new Error(`Erro ao consultar arquivo: ${currentResponse.status}`);
   }
 
   const body = {
@@ -155,12 +133,62 @@ export async function writeFile(
   if (!response.ok) {
     const detail = await response.text();
 
-    throw new Error(
-      `Erro ao salvar no GitHub (${response.status}): ${detail}`,
-    );
+    throw new Error(`Erro ao salvar no GitHub (${response.status}): ${detail}`);
   }
 
   return response.json();
+}
+
+export async function appendFile(filePath: string, content: string) {
+  const url = urlFor(filePath);
+  const maxAttempts = 5;
+
+  for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+    const currentResponse = await request(
+      `${url}?ref=${encodeURIComponent(BRANCH)}`,
+    );
+
+    let previous = "";
+    let sha: string | undefined;
+
+    if (currentResponse.ok) {
+      const current = await currentResponse.json();
+      sha = current.sha;
+
+      if (typeof current.content === "string") {
+        previous = Buffer.from(current.content, "base64").toString("utf8");
+      }
+    } else if (currentResponse.status !== 404) {
+      throw new Error(`Erro ao consultar arquivo: ${currentResponse.status}`);
+    }
+
+    const response = await request(url, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        message: `Adição de conteúdo em ${filePath}`,
+        content: Buffer.from(previous + content, "utf8").toString("base64"),
+        branch: BRANCH,
+        ...(sha ? { sha } : {}),
+      }),
+    });
+
+    if (response.ok) {
+      return response.json();
+    }
+
+    if (![409, 422].includes(response.status) || attempt === maxAttempts) {
+      const detail = await response.text();
+
+      throw new Error(
+        `Erro ao adicionar conteúdo no GitHub (${response.status}): ${detail}`,
+      );
+    }
+
+    await new Promise((resolve) => setTimeout(resolve, attempt * 200));
+  }
+
+  throw new Error("Não foi possível adicionar conteúdo após várias tentativas");
 }
 
 export async function deleteFile(filePath: string) {
@@ -191,9 +219,7 @@ export async function deleteFile(filePath: string) {
   });
 
   if (!response.ok) {
-    throw new Error(
-      `Erro ao excluir arquivo: ${response.status}`,
-    );
+    throw new Error(`Erro ao excluir arquivo: ${response.status}`);
   }
 }
 
