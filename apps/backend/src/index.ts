@@ -1,15 +1,18 @@
 import express, { Request, Response, NextFunction } from "express";
 import cors from "cors";
-import fs from "node:fs/promises";
 import path from "node:path";
 import crypto from "node:crypto";
+import {
+  readFile,
+  listDirectory,
+  writeFile,
+  deleteFile,
+  deleteDirectory,
+} from "./githubStorage";
 
 const app = express();
 const PORT = Number(process.env.PORT || 4000);
 const HOST = process.env.HOST || "0.0.0.0";
-const ROOT = process.env.DATA_DIR || path.resolve(process.cwd(), "../../data");
-const ENDPOINTS_DIR = path.join(ROOT, "endpoints");
-const LOGS_DIR = path.join(ROOT, "logs");
 
 type ResponseConfig = {
   statusCode?: number;
@@ -34,10 +37,6 @@ type EndpointConfig = {
 app.use(cors());
 app.use(express.json({ limit: "2mb" }));
 
-async function ensureStorage() {
-  await fs.mkdir(ENDPOINTS_DIR, { recursive: true });
-  await fs.mkdir(LOGS_DIR, { recursive: true });
-}
 function safeId(value: string) {
   return value
     .toLowerCase()
@@ -48,6 +47,7 @@ function safeId(value: string) {
     .replace(/^-|-$/g, "")
     .slice(0, 70);
 }
+
 function safeScenario(value: string) {
   const scenario = value
     .toLowerCase()
@@ -61,46 +61,63 @@ function safeScenario(value: string) {
 
   return scenario;
 }
+
 function endpointDir(id: string) {
-  return path.join(ENDPOINTS_DIR, safeId(id));
+  return `endpoints/${safeId(id)}`;
 }
+
 async function readConfig(id: string): Promise<EndpointConfig> {
-  return JSON.parse(
-    await fs.readFile(path.join(endpointDir(id), "config.json"), "utf8"),
-  ) as EndpointConfig;
+  const content = await readFile(`${endpointDir(id)}/config.json`);
+
+  if (!content) {
+    throw new Error("Endpoint não encontrado");
+  }
+
+  return JSON.parse(content) as EndpointConfig;
 }
+
 async function listConfigs(): Promise<EndpointConfig[]> {
-  const dirs = await fs.readdir(ENDPOINTS_DIR, { withFileTypes: true });
+  const dirs = await listDirectory("endpoints");
+
   const items: EndpointConfig[] = [];
-  for (const dir of dirs)
-    if (dir.isDirectory()) {
+
+  for (const dir of dirs) {
+    if (dir.type === "dir") {
       try {
         items.push(await readConfig(dir.name));
       } catch {
-        /* ignore incomplete/corrupt records */
+        // Ignora registros incompletos
       }
     }
+  }
+
   return items.sort((a, b) => a.name.localeCompare(b.name));
 }
+
 async function atomicWrite(file: string, content: string) {
-  const temp = `${file}.${crypto.randomUUID()}.tmp`;
-  await fs.writeFile(temp, content, "utf8");
-  await fs.rename(temp, file);
+  await writeFile(file, content);
 }
+
 async function saveConfig(config: EndpointConfig) {
-  const dir = endpointDir(config.id);
-  await fs.mkdir(dir, { recursive: true });
-  await atomicWrite(
-    path.join(dir, "config.json"),
+  await writeFile(
+    `${endpointDir(config.id)}/config.json`,
     JSON.stringify(config, null, 2),
   );
 }
+
 async function logRequest(entry: Record<string, unknown>) {
-  const line = JSON.stringify(entry) + "\n";
-  await fs
-    .appendFile(path.join(LOGS_DIR, "requests.jsonl"), line, "utf8")
-    .catch(() => undefined);
+  try {
+    const file = "logs/requests.jsonl";
+    const previous = await readFile(file);
+
+    const line = JSON.stringify(entry) + "\n";
+
+    await writeFile(file, (previous || "") + line);
+  } catch (error) {
+    console.error("Erro ao salvar log:", error);
+  }
 }
+
 function normalizePath(value: string) {
   if (!value.startsWith("/")) value = `/${value}`;
   return value.replace(/\/{2,}/g, "/").replace(/\/$/, "") || "/";
@@ -132,7 +149,11 @@ function validateConfig(body: any) {
 
 // API administrativa
 app.get("/admin/health", (_req, res) =>
-  res.json({ status: "ok", storage: ROOT }),
+  res.json({
+    status: "ok",
+    storage: "github",
+    branch: process.env.GITHUB_BRANCH || "mock-data",
+  }),
 );
 
 // OpenAPI gerado dinamicamente a partir dos endpoints armazenados em disco.
@@ -157,13 +178,12 @@ app.get("/admin/openapi.json", async (_req, res, next) => {
         const config = endpoint.responses[scenario];
         let example: unknown = {};
         try {
-          if (config?.file) {
-            example = JSON.parse(
-              await fs.readFile(
-                path.join(endpointDir(endpoint.id), config.file),
-                "utf8",
-              ),
-            );
+          const storedBody = await readFile(
+            `${endpointDir(endpoint.id)}/${config.file}`,
+          );
+
+          if (storedBody) {
+            example = JSON.parse(storedBody);
           }
         } catch {
           /* mantém exemplo vazio */
@@ -234,7 +254,7 @@ app.get("/admin/openapi.json", async (_req, res, next) => {
       },
       servers: [
         {
-          url: "http://localhost:4000/mock",
+          url: `${process.env.PUBLIC_API_URL || `http://localhost:${PORT}`}/mock`,
           description: "Servidor local de mocks",
         },
       ],
@@ -305,8 +325,7 @@ app.post("/admin/endpoints", async (req, res, next) => {
         statusCode: Number(config.statusCode ?? 200),
         file,
         delay: Number(config.delay ?? 0),
-        contentType:
-          config.contentType || "application/json; charset=utf-8",
+        contentType: config.contentType || "application/json; charset=utf-8",
       };
     }
 
@@ -325,10 +344,6 @@ app.post("/admin/endpoints", async (req, res, next) => {
       updatedAt: now,
     };
 
-    const dir = endpointDir(id);
-
-    await fs.mkdir(dir, { recursive: true });
-
     // Cria um arquivo JSON para cada cenário
     for (const [name, response] of Object.entries(scenarios)) {
       const scenario = safeScenario(name);
@@ -336,7 +351,7 @@ app.post("/admin/endpoints", async (req, res, next) => {
       if (scenario === "timeout") continue;
 
       await atomicWrite(
-        path.join(dir, `${scenario}.json`),
+        `${endpointDir(id)}/${scenario}.json`,
         JSON.stringify((response as any).body ?? {}, null, 2),
       );
     }
@@ -357,12 +372,15 @@ app.get("/admin/endpoints/:id", async (req, res) => {
     for (const [scenario, response] of Object.entries(config.responses)) {
       if (scenario === "timeout" || !response.file) continue;
 
-      responseBodies[scenario] = JSON.parse(
-        await fs.readFile(
-          path.join(endpointDir(config.id), response.file),
-          "utf8",
-        ),
+      const content = await readFile(
+        `${endpointDir(config.id)}/${response.file}`,
       );
+
+      if (!content) {
+        throw new Error(`Arquivo não encontrado: ${response.file}`);
+      }
+
+      responseBodies[scenario] = JSON.parse(content);
     }
 
     res.json({
@@ -418,16 +436,19 @@ app.put("/admin/endpoints/:id", async (req, res, next) => {
 
         // Se não veio um body novo, preserva o arquivo anterior
         if (body === undefined && oldResponse?.file) {
-          body = JSON.parse(
-            await fs.readFile(
-              path.join(endpointDir(old.id), oldResponse.file),
-              "utf8",
-            ),
+          const storedBody = await readFile(
+            `${endpointDir(old.id)}/${oldResponse.file}`,
           );
+
+          if (storedBody === null) {
+            throw new Error(`Arquivo não encontrado: ${oldResponse.file}`);
+          }
+
+          body = JSON.parse(storedBody);
         }
 
         await atomicWrite(
-          path.join(endpointDir(old.id), file),
+          `${endpointDir(old.id)}/${file}`,
           JSON.stringify(body ?? {}, null, 2),
         );
 
@@ -449,9 +470,7 @@ app.put("/admin/endpoints/:id", async (req, res, next) => {
         if (name === "timeout" || !response.file) continue;
 
         if (!newResponses[name]) {
-          await fs.rm(path.join(endpointDir(old.id), response.file), {
-            force: true,
-          });
+          await deleteFile(`${endpointDir(old.id)}/${response.file}`);
         }
       }
 
@@ -471,18 +490,23 @@ app.put("/admin/endpoints/:id", async (req, res, next) => {
 });
 app.delete("/admin/endpoints/:id", async (req, res) => {
   try {
-    await fs.rm(endpointDir(req.params.id), { recursive: true, force: true });
+    await deleteDirectory(endpointDir(req.params.id));
     res.status(204).end();
-  } catch {
-    res.status(500).json({ message: "Não foi possível excluir o endpoint" });
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({
+      message: "Não foi possível excluir o endpoint",
+    });
   }
 });
 app.get("/admin/logs", async (_req, res) => {
   try {
-    const raw = await fs.readFile(
-      path.join(LOGS_DIR, "requests.jsonl"),
-      "utf8",
-    );
+    const raw = await readFile("logs/requests.jsonl");
+
+    if (!raw) {
+      return res.json([]);
+    }
+
     const rows = raw
       .trim()
       .split("\n")
@@ -497,8 +521,10 @@ app.get("/admin/logs", async (_req, res) => {
         }
       })
       .filter(Boolean);
+
     res.json(rows);
-  } catch {
+  } catch (error) {
+    console.error("Erro ao buscar logs:", error);
     res.json([]);
   }
 });
@@ -537,7 +563,7 @@ app.use("/mock", async (req: Request, res: Response, next: NextFunction) => {
         path: requestedPath,
         scenario,
         outcome: "timeout-simulation",
-        durationMs: endpoint.responses.timeout.delay,
+        duration: endpoint.responses.timeout?.delay ?? 30000,
       });
       return setTimeout(() => {
         if (!res.headersSent && !res.destroyed)
@@ -555,40 +581,43 @@ app.use("/mock", async (req: Request, res: Response, next: NextFunction) => {
       });
     }
 
-    const storedBody = await fs.readFile(
-  path.join(endpointDir(endpoint.id), responseConfig.file),
-  "utf8"
-);
+    const storedBody = await readFile(
+      `${endpointDir(endpoint.id)}/${responseConfig.file}`,
+    );
 
-const contentType =
-  responseConfig.contentType ||
-  "application/json; charset=utf-8";
+    if (!storedBody) {
+      return res.status(404).json({
+        message: "Arquivo de resposta não encontrado",
+      });
+    }
 
-const body = contentType.toLowerCase().includes("xml")
-  ? JSON.parse(storedBody)
-  : storedBody;
+    const contentType =
+      responseConfig.contentType || "application/json; charset=utf-8";
 
-if (responseConfig.delay > 0) {
-  await new Promise((resolve) =>
-    setTimeout(resolve, responseConfig.delay)
-  );
-}
+    const body = contentType.toLowerCase().includes("xml")
+      ? JSON.parse(storedBody)
+      : storedBody;
 
-await logRequest({
-  at: new Date().toISOString(),
-  endpointId: endpoint.id,
-  method: req.method,
-  path: requestedPath,
-  scenario,
-  statusCode: responseConfig.statusCode,
-  contentType,
-  durationMs: Date.now() - started,
-});
+    if (responseConfig.delay > 0) {
+      await new Promise((resolve) => setTimeout(resolve, responseConfig.delay));
+    }
 
-res.status(responseConfig.statusCode)
-  .setHeader("Content-Type", contentType);
+    await logRequest({
+      at: new Date().toISOString(),
+      endpointId: endpoint.id,
+      method: req.method,
+      path: requestedPath,
+      scenario,
+      statusCode: responseConfig.statusCode,
+      contentType,
+      durationMs: Date.now() - started,
+    });
 
-return res.send(body);
+    res
+      .status(responseConfig.statusCode)
+      .setHeader("Content-Type", contentType);
+
+    return res.send(body);
   } catch (e) {
     next(e);
   }
@@ -599,9 +628,11 @@ app.use((err: unknown, _req: Request, res: Response, _next: NextFunction) => {
   res.status(500).json({ message: "Erro interno do Mock API Manager" });
 });
 
-ensureStorage().then(() =>
+export default app;
+
+// Inicialização local para desenvolvimento
+if (!process.env.VERCEL) {
   app.listen(PORT, HOST, () => {
     console.log(`Mock API Manager backend: http://${HOST}:${PORT}`);
-    console.log(`Storage: ${ROOT}`);
-  }),
-);
+  });
+}
