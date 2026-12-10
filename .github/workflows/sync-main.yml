@@ -13,7 +13,11 @@ permissions:
 jobs:
   sync:
     runs-on: ubuntu-latest
+
     steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
       - name: Create and merge pull request
         env:
           GH_TOKEN: ${{ github.token }}
@@ -29,9 +33,9 @@ jobs:
             gh pr create \
               --base main \
               --head mock-data \
-              --title "Sync mock-data into main" \
+              --title "Sync mock-data to main" \
               --body "Atualização automática da main."
-            
+
             PR_NUMBER=$(gh pr list \
               --base main \
               --head mock-data \
@@ -40,4 +44,9 @@ jobs:
               --jq '.[0].number')
           fi
 
-          gh pr merge "$PR_NUMBER" --auto --merge
+          if [ -z "$PR_NUMBER" ]; then
+            echo "Não foi possível localizar ou criar o Pull Request."
+            exit 1
+          fi
+
+          gh pr merge "$PR_NUMBER" --merge --delete-branch=false
