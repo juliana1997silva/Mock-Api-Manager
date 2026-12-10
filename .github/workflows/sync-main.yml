@@ -25,15 +25,28 @@ jobs:
           PR_NUMBER=$(gh pr list \
             --base main \
             --head mock-data \
+            --state open \
             --json number \
             --jq '.[0].number')
 
           if [ -z "$PR_NUMBER" ]; then
-            PR_NUMBER=$(gh pr create \
+            gh pr create \
               --base main \
               --head mock-data \
               --title "Sync mock-data to main" \
-              --body "Automated synchronization of mock-data into main.")
+              --body "Atualização automática da main."
+
+            PR_NUMBER=$(gh pr list \
+              --base main \
+              --head mock-data \
+              --state open \
+              --json number \
+              --jq '.[0].number')
+          fi
+
+          if [ -z "$PR_NUMBER" ]; then
+            echo "Não foi possível localizar ou criar o Pull Request."
+            exit 1
           fi
 
           gh pr merge "$PR_NUMBER" --merge --delete-branch=false
