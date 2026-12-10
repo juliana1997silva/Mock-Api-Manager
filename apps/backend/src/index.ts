@@ -63,15 +63,17 @@ function safeScenario(value: string) {
   return scenario;
 }
 
-function endpointDir(name: string) {
-  const directoryName = safeId(name);
+
+function endpointDir(id: string) {
+  const directoryName = safeId(id);
 
   if (!directoryName) {
-    throw new Error("Nome inválido para diretório do endpoint");
+    throw new Error("ID inválido para diretório do endpoint");
   }
 
   return `endpoints/${directoryName}`;
 }
+
 
 async function readConfig(id: string): Promise<EndpointConfig> {
   const directory = await findEndpointDirectory(id);
