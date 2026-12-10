@@ -462,11 +462,12 @@ app.get("/admin/endpoints/:id", async (req, res) => {
 app.put("/admin/endpoints/:id", async (req, res, next) => {
   try {
     const old = await readConfig(req.params.id);
+    const directory = await findEndpointDirectory(req.params.id);
 
     const merged: EndpointConfig = {
       ...old,
       ...req.body,
-      id: old.id,
+      id: directory,
       method: String(req.body.method || old.method).toUpperCase(),
       path: normalizePath(req.body.path || old.path),
       updatedAt: new Date().toISOString(),
@@ -503,7 +504,7 @@ app.put("/admin/endpoints/:id", async (req, res, next) => {
         // Se não veio um body novo, preserva o arquivo anterior
         if (body === undefined && oldResponse?.file) {
           const storedBody = await readFile(
-            `${endpointDir(old.id)}/${oldResponse.file}`,
+            `${endpointDir(directory)}/${oldResponse.file}`,
           );
 
           if (storedBody === null) {
@@ -514,7 +515,7 @@ app.put("/admin/endpoints/:id", async (req, res, next) => {
         }
 
         await atomicWrite(
-          `${endpointDir(old.id)}/${file}`,
+          `${endpointDir(directory)}/${file}`,
           JSON.stringify(body ?? {}, null, 2),
         );
 
@@ -536,7 +537,7 @@ app.put("/admin/endpoints/:id", async (req, res, next) => {
         if (name === "timeout" || !response.file) continue;
 
         if (!newResponses[name]) {
-          await deleteFile(`${endpointDir(old.id)}/${response.file}`);
+          await deleteFile(`${endpointDir(directory)}/${response.file}`);
         }
       }
 
