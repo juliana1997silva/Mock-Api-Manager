@@ -415,7 +415,7 @@ app.post("/admin/endpoints", async (req, res, next) => {
       if (scenario === "timeout") continue;
 
       await atomicWrite(
-        `${endpointDir(req.body.name)}/${scenario}.json`,
+        `${endpointDir(id)}/${scenario}.json`,
         JSON.stringify((response as any).body ?? {}, null, 2),
       );
     }
