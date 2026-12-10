@@ -1,0 +1,357 @@
+
+.container {
+  min-height: 100vh;
+  padding: 32px;
+  background: #f8fafc;
+  color: #1e293b;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 28px;
+}
+
+.header h1 {
+  font-size: 26px;
+  font-weight: 700;
+  margin: 0 0 7px;
+}
+
+.header p {
+  color: #64748b;
+  font-size: 14px;
+  margin: 0;
+}
+
+.headerBadge {
+  padding: 8px 13px;
+  border-radius: 8px;
+  background: #eff6ff;
+  color: #2563eb;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 22px;
+  align-items: start;
+}
+
+.requestSection,
+.responseSection {
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 24px;
+  min-width: 0;
+}
+
+.sectionHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+  gap: 12px;
+}
+
+.sectionHeader h2 {
+  font-size: 18px;
+  margin: 0 0 6px;
+}
+
+.sectionHeader p {
+  color: #64748b;
+  font-size: 13px;
+  margin: 0;
+}
+
+.requestSection > label,
+.editorHeader label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 9px;
+  color: #334155;
+}
+
+.requestSection > select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: white;
+  color: #334155;
+  margin-bottom: 22px;
+  font-size: 13px;
+}
+
+.pathGroup {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 7px;
+}
+
+.pathGroup input {
+  flex: 1;
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 13px;
+  color: #334155;
+}
+
+.methodBadge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 70px;
+  padding: 0 12px;
+  background: #eff6ff;
+  color: #2563eb;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.helpText {
+  display: block;
+  font-size: 11px;
+  color: #94a3b8;
+  margin-bottom: 22px;
+}
+
+.editorHeader {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 4px;
+}
+
+.codeEditor {
+  display: block;
+  width: 100%;
+  min-height: 125px;
+  resize: vertical;
+  background: #0f172a;
+  color: #e2e8f0;
+  border: 1px solid #1e293b;
+  border-radius: 8px;
+  padding: 15px;
+  margin-bottom: 22px;
+  font-family: Consolas, Monaco, monospace;
+  font-size: 12px;
+  line-height: 1.7;
+  outline: none;
+}
+
+.codeEditor:focus {
+  border-color: #3b82f6;
+}
+
+.codeEditor:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.executeButton {
+  width: 100%;
+  padding: 13px;
+  background: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.executeButton:hover {
+  background: #1d4ed8;
+}
+
+.executeButton:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.copyButton {
+  padding: 8px 12px;
+  background: white;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  color: #475569;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.responseInfo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+  font-size: 12px;
+  color: #64748b;
+}
+
+.statusSuccess,
+.statusError {
+  padding: 7px 11px;
+  border-radius: 6px;
+  font-weight: 700;
+}
+
+.statusSuccess {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.statusError {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.responseEditor {
+  overflow: hidden;
+  border-radius: 8px;
+  background: #0f172a;
+}
+
+.responseEditorHeader {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 15px;
+  background: #1e293b;
+  color: #cbd5e1;
+  font-size: 11px;
+}
+
+.responseEditor pre,
+.responseHeaders pre {
+  padding: 18px;
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  overflow-x: auto;
+  font-family: Consolas, Monaco, monospace;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.responseEditor pre {
+  color: #a7f3d0;
+  min-height: 180px;
+}
+
+.responseHeaders {
+  margin-top: 24px;
+}
+
+.responseHeaders h3 {
+  font-size: 13px;
+  margin-bottom: 12px;
+}
+
+.responseHeaders pre {
+  background: #f1f5f9;
+  color: #334155;
+  border-radius: 8px;
+}
+
+.responseEmpty {
+  min-height: 390px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 30px;
+  color: #64748b;
+}
+
+.responseIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: #eff6ff;
+  color: #2563eb;
+  font-size: 28px;
+  margin-bottom: 18px;
+}
+
+.responseEmpty strong {
+  color: #334155;
+  font-size: 15px;
+  margin-bottom: 8px;
+}
+
+.responseEmpty span {
+  font-size: 12px;
+  max-width: 270px;
+  line-height: 1.6;
+}
+
+.empty {
+  padding: 35px 15px;
+  text-align: center;
+  color: #64748b;
+  font-size: 13px;
+}
+
+.errorMessage {
+  margin-top: 18px;
+  padding: 12px;
+  background: #fef2f2;
+  color: #b91c1c;
+  border-radius: 8px;
+  font-size: 13px;
+}
+
+@media (max-width: 1000px) {
+  .workspace {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .container {
+    padding: 16px;
+  }
+
+  .header {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .requestSection,
+  .responseSection {
+    padding: 16px;
+  }
+}
+
+.formatSelect {
+  min-width: 110px;
+  padding: 7px 12px;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text-primary);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.editorHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}

@@ -1,0 +1,203 @@
+{
+  "id": "clientes",
+  "name": "Clientes",
+  "method": "POST",
+  "path": "/api-mdm-facade/v1/items/:identifier",
+  "description": "Consultar Clientes",
+  "active": true,
+  "defaultScenario": "success",
+  "responses": {
+    "success": {
+      "statusCode": 200,
+      "file": "success.json",
+      "delay": 0
+    },
+    "error": {
+      "statusCode": 500,
+      "file": "error.json",
+      "delay": 0
+    },
+    "timeout": {
+      "delay": 30000
+    },
+    "cliente_teste": {
+      "statusCode": 404,
+      "file": "cliente_teste.json",
+      "delay": 0
+    }
+  },
+  "filters": [
+    {
+      "source": "path",
+      "parameter": "identifier",
+      "jsonPath": "$",
+      "field": "data.fields.inhabitant.administrativeIdentifier.cpf",
+      "operator": "equals",
+      "required": false
+    },
+    {
+      "source": "path",
+      "parameter": "identifier",
+      "jsonPath": "$",
+      "field": "data.fields.clientNumber",
+      "operator": "equals",
+      "required": true
+    }
+  ],
+  "createdAt": "2026-11-13T14:45:07.323Z",
+  "updatedAt": "2026-12-09T13:51:12.513Z",
+  "responseBodies": {
+    "success": [
+      {
+        "status": "success",
+        "data": {
+          "fields": {
+            "clientNumber": 724231979,
+            "inhabitant": {
+              "administrativeIdentifier": {
+                "cpf": "60590779605"
+              },
+              "fullName": "Jose da Silva Trinta",
+              "birthDate": "1990-02-01",
+              "over18YearsIndicator": true,
+              "sex": "male",
+              "professionName": "others"
+            },
+            "businessUnitIdentifier": 7,
+            "preferenceStoreIdentifier": "0005",
+            "customerIndicator": false,
+            "addresses": [
+              {
+                "nickname": "CASA1",
+                "postalCode": "91130480",
+                "country": "BR",
+                "province": "RS",
+                "suburb": "Sarandi",
+                "cityName": "Porto Alegre",
+                "postalCodeType": "logradouro",
+                "ibgeCityCode": "4314902",
+                "streetName": "Rua Zeferino Dias",
+                "streetNumber": "123",
+                "identifier": "981271da9748d103254b81df321b681097f9ba59.b1a9f487a310e1002f506212f9dec5fcee720aa6",
+                "mainAddressIndicator": true,
+                "clientInformedIndicator": true,
+                "poolIndicator": false,
+                "gardenIndicator": false
+              },
+              {
+                "nickname": "CASA1",
+                "postalCode": "06453005",
+                "country": "BR",
+                "province": "SP",
+                "suburb": "CondomÃ­nio Centro Comercial Alphaville",
+                "cityName": "Barueri",
+                "postalCodeType": "logradouro",
+                "ibgeCityCode": "3505708",
+                "streetName": "CalÃ§ada das AnÃªmonas",
+                "streetNumber": "",
+                "identifier": "219c042fca763249a892fe88c38ac1fb1e694fcb.b1a9f487a310e1002f506212f9dec5fcee720aa6",
+                "mainAddressIndicator": false,
+                "clientInformedIndicator": true,
+                "poolIndicator": false,
+                "gardenIndicator": false
+              }
+            ],
+            "phones": [
+              {
+                "number": "+5511989704435",
+                "mainPhoneIndicator": true,
+                "informedByClientIndicator": true
+              }
+            ],
+            "emailAddresses": [],
+            "loyaltyProgram": {
+              "createSource": "selfcheckout-test, application-a3cf386a-602f-4b1f-9282-e49542dd8afc",
+              "adhesionOptin": {
+                "performingApp": "LMBR-BOITATA",
+                "optinDatetime": "2025-08-06T19:56:21.639Z",
+                "optinIndicator": true
+              },
+              "status": 1,
+              "type": "LMCV",
+              "statusInclusionDate": "2025-08-06T19:56:21.639Z",
+              "professionalAssociation": {
+                "name": "cau",
+                "registrationNumber": "03020105",
+                "documentationStatus": "approved"
+              }
+            },
+            "appIdentifier": {
+              "salesforce": "0038800000RdZ9dAAF",
+              "boitata": "672926d7edaa993ca606083e"
+            },
+            "leroyMerlinCreditCard": {
+              "statusName": "active",
+              "categoryIdentifier": 2
+            },
+            "creationStoreIdentifier": "0045",
+            "directMailOptin": {
+              "performingApp": "assisted_sales",
+              "optinDatetime": "2026-07-14T21:22:58.718Z",
+              "optinIndicator": true
+            },
+            "emailOptin": {
+              "performingApp": "assisted_sales",
+              "optinDatetime": "2026-07-14T21:22:58.718Z",
+              "optinIndicator": false
+            },
+            "phoneNumberOptin": {
+              "performingApp": "assisted_sales",
+              "optinDatetime": "2026-07-14T21:22:58.718Z",
+              "optinIndicator": false
+            },
+            "pushNotificationOptin": {
+              "performingApp": "assisted_sales",
+              "optinDatetime": "2026-07-14T21:22:58.718Z",
+              "optinIndicator": false
+            },
+            "smsOptin": {
+              "performingApp": "assisted_sales",
+              "optinDatetime": "2026-07-14T21:22:58.718Z",
+              "optinIndicator": false
+            },
+            "whatsAppOptin": {
+              "performingApp": "assisted_sales",
+              "optinDatetime": "2026-07-14T21:22:58.718Z",
+              "optinIndicator": false
+            },
+            "mainAdministrativeIdentifier": "60590779605",
+            "interestAreaName": [
+              "decoration",
+              "garden",
+              "organization",
+              "wood",
+              "electrical",
+              "floor",
+              "lighting",
+              "paints",
+              "bathroom"
+            ],
+            "DIYRelationType": "low",
+            "socialLogin": []
+          },
+          "createdAt": "2025-11-19T19:40:57.386Z",
+          "updatedAt": "2026-07-14T21:22:58.557Z"
+        }
+      }
+    ],
+    "error": {
+      "statusCode": 400,
+      "body": {
+        "success": false,
+        "message": "Erro ao realizar consulta",
+        "error": {
+          "code": "INVALID_REQUEST",
+          "description": "Nao foi possivel realizar a consulta"
+        }
+      }
+    },
+    "cliente_teste": {
+      "message": "Cliente não encontrado"
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "id": "optimus",
+  "name": "Optimus",
+  "method": "POST",
+  "path": "/cxf/storex/ws/optimus",
+  "description": "Optimus",
+  "active": true,
+  "defaultScenario": "success",
+  "responses": {
+    "success": {
+      "statusCode": 200,
+      "file": "success.json",
+      "delay": 0,
+      "contentType": "application/xml; charset=utf-8"
+    },
+    "error": {
+      "statusCode": 500,
+      "file": "error.json",
+      "delay": 0,
+      "contentType": "application/json; charset=utf-8"
+    },
+    "timeout": {
+      "delay": 30000
+    }
+  },
+  "createdAt": "2026-12-10T10:49:05.482Z",
+  "updatedAt": "2026-12-10T10:49:05.482Z"
+}

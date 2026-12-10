@@ -1,0 +1,23 @@
+{
+  "clientLoyaltyRewards": [
+    {
+      "availabilityFactor": 7,
+      "loyaltyReward": {
+        "counterRequirement": {
+          "amount": 500,
+          "type": "P"
+        },
+        "triggerCode": "TRANSFO_500",
+        "identifier": "VOUCHER_LMBR",
+        "label": "Cashback Fidelidade",
+        "shortLabel": "Cashback Fidelidade",
+        "value": "5.00",
+        "type": "CURRENCY"
+      },
+      "period": "P1M",
+      "available": true,
+      "previous": false,
+      "potential": false
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+
+.responseBodyHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.responseBodyHeader label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.responseFormatSelect {
+  min-width: 130px;
+  padding: 8px 12px;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text-primary);
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.responseBodyLabel {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.responseBodyLabel textarea {
+  width: 100%;
+  font-family: monospace;
+  resize: vertical;
+}

@@ -1,0 +1,11 @@
+{
+  "statusCode": 400,
+  "body": {
+    "success": false,
+    "message": "Erro ao realizar consulta",
+    "error": {
+      "code": "INVALID_REQUEST",
+      "description": "Nao foi possivel realizar a consulta"
+    }
+  }
+}

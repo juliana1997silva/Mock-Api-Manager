@@ -1,0 +1,28 @@
+{"at":"2026-11-13T14:05:53.117Z","endpointId":"token","method":"POST","path":"/as/token.oauth2","scenario":"success","statusCode":200,"durationMs":2}
+{"at":"2026-11-13T14:05:57.084Z","endpointId":"token","method":"POST","path":"/as/token.oauth2","scenario":"error","statusCode":500,"durationMs":2}
+{"at":"2026-11-13T14:09:35.873Z","endpointId":"consulta-cliente","method":"POST","path":"/api-mdm-facade/v1/items/1","scenario":"success","statusCode":200,"durationMs":2}
+{"at":"2026-11-13T14:48:34.722Z","endpointId":"clientes","method":"POST","path":"/api-mdm-facade/v1/items/724231979","scenario":"success","statusCode":200,"durationMs":2}
+{"at":"2026-11-13T14:50:53.972Z","endpointId":"clientes","method":"POST","path":"/api-mdm-facade/v1/items/60590779605","scenario":"success","statusCode":200,"durationMs":2}
+{"at":"2026-11-13T15:08:25.056Z","endpointId":"token","method":"POST","path":"/as/token.oauth2","scenario":"success","statusCode":200,"durationMs":2}
+{"at":"2026-11-13T15:08:32.275Z","endpointId":"token","method":"POST","path":"/as/token.oauth2","scenario":"error","statusCode":500,"durationMs":1}
+{"at":"2026-11-13T15:09:44.733Z","endpointId":"token","method":"POST","path":"/as/token.oauth2","scenario":"success","statusCode":200,"durationMs":2}
+{"at":"2026-11-13T15:12:44.436Z","endpointId":"token","method":"POST","path":"/as/token.oauth2","scenario":"error","statusCode":500,"durationMs":3}
+{"at":"2026-11-13T15:12:47.489Z","endpointId":"token","method":"POST","path":"/as/token.oauth2","scenario":"success","statusCode":200,"durationMs":2}
+{"at":"2026-11-13T15:25:11.970Z","endpointId":"token","method":"POST","path":"/as/token.oauth2","scenario":"error","statusCode":500,"durationMs":4}
+{"at":"2026-11-13T18:03:49.808Z","endpointId":"clientes","method":"POST","path":"/api-mdm-facade/v1/items/:identifier","scenario":"success","statusCode":200,"durationMs":2}
+{"at":"2026-11-13T18:05:57.467Z","endpointId":"clientes","method":"POST","path":"/api-mdm-facade/v1/items/:identifier","scenario":"error","statusCode":500,"durationMs":1}
+{"at":"2026-11-13T18:06:02.678Z","endpointId":"clientes","method":"POST","path":"/api-mdm-facade/v1/items/:identifier","scenario":"cliente_teste","statusCode":404,"durationMs":2}
+{"at":"2026-11-13T18:54:34.239Z","endpointId":"clientes","method":"POST","path":"/api-mdm-facade/v1/items/:identifier","scenario":"success","statusCode":200,"durationMs":2}
+{"at":"2026-11-13T18:54:39.892Z","endpointId":"clientes","method":"POST","path":"/api-mdm-facade/v1/items/:identifier","scenario":"error","statusCode":500,"durationMs":1}
+{"at":"2026-11-13T18:54:43.230Z","endpointId":"clientes","method":"POST","path":"/api-mdm-facade/v1/items/:identifier","scenario":"cliente_teste","statusCode":404,"durationMs":2}
+{"at":"2026-11-13T18:54:49.436Z","endpointId":"clientes","method":"POST","path":"/api-mdm-facade/v1/items/:identifier","scenario":"error","statusCode":500,"durationMs":2}
+{"at":"2026-11-13T18:55:09.421Z","endpointId":"clientes","method":"POST","path":"/api-mdm-facade/v1/items/:identifier","scenario":"success","statusCode":200,"durationMs":2}
+{"at":"2026-12-10T10:49:16.410Z","endpointId":"optimus","method":"POST","path":"/cxf/storex/ws/optimus","scenario":"success","statusCode":200,"contentType":"application/xml; charset=utf-8","durationMs":3}
+{"at":"2026-12-10T10:51:19.769Z","endpointId":"optimus","method":"POST","path":"/cxf/storex/ws/optimus","scenario":"success","statusCode":200,"contentType":"application/xml; charset=utf-8","durationMs":3}
+{"at":"2026-12-10T10:51:29.768Z","endpointId":"optimus","method":"POST","path":"/cxf/storex/ws/optimus","scenario":"error","statusCode":500,"contentType":"application/json; charset=utf-8","durationMs":3}
+{"at":"2026-12-10T10:51:35.141Z","endpointId":"optimus","method":"POST","path":"/cxf/storex/ws/optimus","scenario":"error","statusCode":500,"contentType":"application/json; charset=utf-8","durationMs":4}
+{"at":"2026-12-10T10:51:40.131Z","endpointId":"optimus","method":"POST","path":"/cxf/storex/ws/optimus","scenario":"success","statusCode":200,"contentType":"application/xml; charset=utf-8","durationMs":3}
+{"at":"2026-12-10T10:53:17.584Z","endpointId":"optimus","method":"POST","path":"/cxf/storex/ws/optimus","scenario":"success","statusCode":200,"contentType":"application/xml; charset=utf-8","durationMs":4}
+{"at":"2026-12-10T10:53:21.596Z","endpointId":"optimus","method":"POST","path":"/cxf/storex/ws/optimus","scenario":"error","statusCode":500,"contentType":"application/json; charset=utf-8","durationMs":3}
+{"at":"2026-12-10T10:53:26.401Z","endpointId":"optimus","method":"POST","path":"/cxf/storex/ws/optimus","scenario":"success","statusCode":200,"contentType":"application/xml; charset=utf-8","durationMs":3}
+{"at":"2026-12-10T10:53:31.713Z","endpointId":"avaliar","method":"POST","path":"/api/crm/voucher/evaluate","scenario":"success","statusCode":200,"contentType":"application/json; charset=utf-8","durationMs":3}

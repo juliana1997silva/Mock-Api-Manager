@@ -1,0 +1,80 @@
+{
+  "executionContext": {
+    "buId": "7",
+    "channel": "POS",
+    "pointOfSale": "0019",
+    "date": "2026-07-17 15:44:38",
+    "commit": false,
+    "id": "20260717-0019-0515-0000235"
+  },
+  "businessContext": {
+    "activationCodes": [
+      "DISCOUNT_VISTA_6P"
+    ],
+    "rewards": [
+      {}
+    ],
+    "usePointsAsDiscount": false
+  },
+  "transaction": {
+    "lines": [
+      {
+        "number": 1,
+        "productCode": "91717164",
+        "type": "SALE",
+        "quantity": 1,
+        "unitaryAmount": 229.9,
+        "discountedAmount": 216.11,
+        "amount": 229.9,
+        "excludedOfferCategoryCodes": [],
+        "discounts": [],
+        "discountable": true,
+        "offerType": "1P",
+        "rewards": [
+          {
+            "type": "DISCOUNT",
+            "offer": {
+              "code": "PG_PAYMENT_METHOD",
+              "advantage": {
+                "code": "PAYMENT_METHOD_VISTA_6P",
+                "id": "842326",
+                "calculationMode": "PERCENT",
+                "description": "Pagamento à Vista 6%",
+                "shortLabel": "Pagamento à Vista 6%"
+              }
+            },
+            "offerCategoryCode": "discount",
+            "externalCode": "15",
+            "value": "13.79",
+            "triggeredPromoCode": "DISCOUNT_VISTA_6P",
+            "isTriggerLimited": false
+          }
+        ]
+      }
+    ],
+    "totalAmount": 216.11
+  },
+  "rewardSummary": [
+    {
+      "type": "DISCOUNT",
+      "offer": {
+        "code": "PG_PAYMENT_METHOD",
+        "advantage": {
+          "code": "PAYMENT_METHOD_VISTA_6P_1",
+          "id": "842326",
+          "calculationMode": "PERCENT",
+          "shortLabel": "Pagamento à Vista 6%"
+        }
+      },
+      "offerCategoryCode": "discount",
+      "externalCode": "15",
+      "value": "6",
+      "triggeredPromoCode": "DISCOUNT_VISTA_6P",
+      "isTriggerLimited": false
+    }
+  ],
+  "rewardMessages": [],
+  "loyaltyCounterSummary": [],
+  "clientLoyaltyRewards": [],
+  "technicalMessages": []
+}

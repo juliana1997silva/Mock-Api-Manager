@@ -1,0 +1,26 @@
+{
+  "id": "disponivel",
+  "name": "Disponivel",
+  "method": "POST",
+  "path": "/api/crm/voucher/available",
+  "description": "Disponivel",
+  "active": true,
+  "defaultScenario": "success",
+  "responses": {
+    "success": {
+      "statusCode": 200,
+      "file": "success.json",
+      "delay": 0
+    },
+    "error": {
+      "statusCode": 400,
+      "file": "error.json",
+      "delay": 0
+    },
+    "timeout": {
+      "delay": 30000
+    }
+  },
+  "createdAt": "2026-12-09T13:53:11.950Z",
+  "updatedAt": "2026-12-09T13:53:11.950Z"
+}

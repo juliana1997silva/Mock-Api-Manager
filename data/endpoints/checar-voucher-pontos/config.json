@@ -1,0 +1,26 @@
+{
+  "id": "checar-voucher-pontos",
+  "name": "Checar Voucher/Pontos",
+  "method": "POST",
+  "path": "/backend-lys-loyalty-integration/v1/loyalty-accounts",
+  "description": "Checar Voucher/Pontos",
+  "active": true,
+  "defaultScenario": "success",
+  "responses": {
+    "success": {
+      "statusCode": 200,
+      "file": "success.json",
+      "delay": 0
+    },
+    "error": {
+      "statusCode": 500,
+      "file": "error.json",
+      "delay": 0
+    },
+    "timeout": {
+      "delay": 30000
+    }
+  },
+  "createdAt": "2026-12-09T13:48:49.346Z",
+  "updatedAt": "2026-12-09T13:48:49.346Z"
+}

@@ -1,0 +1,11 @@
+{
+  "status": 200,
+  "code": "S000000",
+  "message": "Consulta realizada com sucesso",
+  "errors": "Loja da venda nao elegivel para este voucher.",
+  "data": {
+    "eligible": false,
+    "voucherGenerated": false,
+    "reason": "Loja da venda nao elegivel para este voucher."
+  }
+}

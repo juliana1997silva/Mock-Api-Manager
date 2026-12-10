@@ -1,0 +1,115 @@
+{
+  "id": "691e2eeedbdba937d08c97e4",
+  "customer": 724231979,
+  "civility": 0,
+  "name": "lastname_724231979",
+  "firstName": "firstname_724231979",
+  "birthDate": "1980-05-30T21:00:00-03:00",
+  "managementPointOfSale": 5,
+  "channel": "WEB",
+  "buId": 7,
+  "pointOfSale": 45,
+  "type": "1",
+  "typeLabel": "LEROY MERLIN COM VOCÊ",
+  "status": "VALID",
+  "membershipFeeToPay": 0,
+  "addingCoownerIsPossible": false,
+  "validityStartDate": "2025-11-19T17:56:14-03:00",
+  "creationDate": "2025-11-19T17:56:14-03:00",
+  "updateDate": "2026-02-03T06:00:40-03:00",
+  "migrationState": "NATIVE",
+  "supports": [
+    {
+      "customer": 724231979,
+      "civility": 0,
+      "name": "lastname_724231979",
+      "firstName": "firstname_724231979",
+      "number": "93010078000002815",
+      "type": "8",
+      "typeLabel": "Cartão digital",
+      "tag": "DEMATERIALIZED",
+      "status": "VALID",
+      "validityStartDate": "2025-11-19T17:56:14-03:00",
+      "earnBurnStatus": "CAN_EARN_AND_BURN"
+    }
+  ],
+  "tcAcceptations": [],
+  "source": "LYSE",
+  "counters": [
+    {
+      "id": "691e33930961393bce3952d1",
+      "updateDate": "2026-07-15T19:22:40-03:00",
+      "creationDate": "2025-11-19T18:16:03-03:00",
+      "type": {
+        "value": "G",
+        "label": "Turnover"
+      },
+      "value": 126913.55,
+      "earnValue": 126913.55
+    },
+    {
+      "id": "691e33930961393bce3952d4",
+      "updateDate": "2026-07-15T19:22:40-03:00",
+      "creationDate": "2025-11-19T18:16:03-03:00",
+      "type": {
+        "value": "P",
+        "label": "Loyalty points"
+      },
+      "value": 3957,
+      "earnValue": 3957,
+      "expirationDate": "2026-11-01T02:59:59.999Z"
+    }
+  ],
+  "aggregatedCounters": [
+    {
+      "id": "691e33930961393bce3952d3",
+      "updateDate": "2026-07-15T19:22:40-03:00",
+      "creationDate": "2025-11-19T18:16:03-03:00",
+      "counterType": {
+        "value": "P",
+        "label": "Loyalty points"
+      },
+      "aggregatesByPeriodUnit": {
+        "MONTH": [
+          {
+            "startDate": "2026-07-01T00:00:00-03:00",
+            "endDate": "2026-07-31T23:59:59-03:00",
+            "value": 2624
+          },
+          {
+            "startDate": "2026-06-01T00:00:00-03:00",
+            "endDate": "2026-06-30T23:59:59-03:00",
+            "value": -68025
+          }
+        ]
+      }
+    },
+    {
+      "id": "691e33930961393bce3952d0",
+      "updateDate": "2026-07-15T19:22:40-03:00",
+      "creationDate": "2025-11-19T18:16:03-03:00",
+      "counterType": {
+        "value": "G",
+        "label": "Turnover"
+      },
+      "aggregatesByPeriodUnit": {
+        "MONTH": [
+          {
+            "startDate": "2026-07-01T00:00:00-03:00",
+            "endDate": "2026-07-31T23:59:59-03:00",
+            "value": 3630.36
+          },
+          {
+            "startDate": "2026-06-01T00:00:00-03:00",
+            "endDate": "2026-06-30T23:59:59-03:00",
+            "value": 23737.88
+          }
+        ]
+      }
+    }
+  ],
+  "rewards": [],
+  "badges": [],
+  "rewardPacks": [],
+  "securelyAuthenticated": false
+}

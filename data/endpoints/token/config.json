@@ -1,0 +1,26 @@
+{
+  "id": "token",
+  "name": "Token",
+  "method": "POST",
+  "path": "/as/token.oauth2",
+  "description": "Solicitar token",
+  "active": true,
+  "defaultScenario": "success",
+  "responses": {
+    "success": {
+      "statusCode": 200,
+      "file": "success.json",
+      "delay": 0
+    },
+    "error": {
+      "statusCode": 500,
+      "file": "error.json",
+      "delay": 0
+    },
+    "timeout": {
+      "delay": 30000
+    }
+  },
+  "createdAt": "2026-12-09T13:45:55.859Z",
+  "updatedAt": "2026-12-09T13:45:55.859Z"
+}

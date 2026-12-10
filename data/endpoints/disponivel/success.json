@@ -1,0 +1,22 @@
+{
+  "status": 200,
+  "code": "S000000",
+  "message": "Consulta realizada com sucesso",
+  "errors": "Voucher nao esta disponivel para resgate.",
+  "data": {
+    "available": false,
+    "reason": "Voucher nao esta disponivel para resgate.",
+    "excluded": [
+      {
+        "customerVoucherKey": 177,
+        "voucherKey": 21,
+        "voucherCode": "VD00000700000158",
+        "status": "Em uso",
+        "statusKey": 2,
+        "validStart": "2026-07-17 00:00:00",
+        "validFinish": "2026-07-17 23:59:59",
+        "reason": "Voucher nao esta disponivel para resgate."
+      }
+    ]
+  }
+}
