@@ -1,6 +1,6 @@
 {
   "id": "avaliar",
-  "name": "AvaliarJuliana",
+  "name": "Avaliar",
   "method": "POST",
   "path": "/api/crm/voucher/evaluate",
   "description": "Avaliar",
@@ -24,7 +24,7 @@
     }
   },
   "createdAt": "2026-12-09T13:52:23.021Z",
-  "updatedAt": "2026-12-10T19:17:36.227Z",
+  "updatedAt": "2026-12-10T19:21:31.158Z",
   "responseBodies": {
     "success": {
       "status": 200,
