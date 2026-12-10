@@ -1,5 +1,5 @@
 
-const API = process.env.NEXT_PUBLIC_API_URL || "https://mock-api-manager-backend.vercel.app/";
+const API = process.env.NEXT_PUBLIC_API_URL || "http://localhost:4000";
 
 export async function apiFetch(path: string, options?: RequestInit) {
   const response = await fetch(`${API}${path}`, options);
