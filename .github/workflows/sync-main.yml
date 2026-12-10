@@ -1,0 +1,43 @@
+
+name: Sync mock-data to main
+
+on:
+  push:
+    branches:
+      - mock-data
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Create and merge pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          PR_NUMBER=$(gh pr list \
+            --base main \
+            --head mock-data \
+            --state open \
+            --json number \
+            --jq '.[0].number')
+
+          if [ -z "$PR_NUMBER" ]; then
+            gh pr create \
+              --base main \
+              --head mock-data \
+              --title "Sync mock-data into main" \
+              --body "Atualização automática da main."
+            
+            PR_NUMBER=$(gh pr list \
+              --base main \
+              --head mock-data \
+              --state open \
+              --json number \
+              --jq '.[0].number')
+          fi
+
+          gh pr merge "$PR_NUMBER" --auto --merge
