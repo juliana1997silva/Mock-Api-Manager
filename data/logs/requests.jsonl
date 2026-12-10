@@ -26,3 +26,4 @@
 {"at":"2026-12-10T10:53:21.596Z","endpointId":"optimus","method":"POST","path":"/cxf/storex/ws/optimus","scenario":"error","statusCode":500,"contentType":"application/json; charset=utf-8","durationMs":3}
 {"at":"2026-12-10T10:53:26.401Z","endpointId":"optimus","method":"POST","path":"/cxf/storex/ws/optimus","scenario":"success","statusCode":200,"contentType":"application/xml; charset=utf-8","durationMs":3}
 {"at":"2026-12-10T10:53:31.713Z","endpointId":"avaliar","method":"POST","path":"/api/crm/voucher/evaluate","scenario":"success","statusCode":200,"contentType":"application/json; charset=utf-8","durationMs":3}
+{"at":"2026-12-10T22:04:30.600Z","endpointId":"clientes","method":"POST","path":"/api-mdm-facade/v1/items/:identifier","scenario":"success","statusCode":200,"contentType":"application/json; charset=utf-8","durationMs":1378}
