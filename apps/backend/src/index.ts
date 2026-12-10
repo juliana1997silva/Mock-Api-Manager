@@ -63,12 +63,19 @@ function safeScenario(value: string) {
   return scenario;
 }
 
-function endpointDir(id: string) {
-  return `endpoints/${safeId(id)}`;
+function endpointDir(name: string) {
+  const directoryName = safeId(name);
+
+  if (!directoryName) {
+    throw new Error("Nome inválido para diretório do endpoint");
+  }
+
+  return `endpoints/${directoryName}`;
 }
 
 async function readConfig(id: string): Promise<EndpointConfig> {
-  const content = await readFile(`${endpointDir(id)}/config.json`);
+  const directory = await findEndpointDirectory(id);
+  const content = await readFile(`${directory}/config.json`);
 
   if (!content) {
     throw new Error("Endpoint não encontrado");
@@ -83,12 +90,18 @@ async function listConfigs(): Promise<EndpointConfig[]> {
   const items: EndpointConfig[] = [];
 
   for (const dir of dirs) {
-    if (dir.type === "dir") {
-      try {
-        items.push(await readConfig(dir.name));
-      } catch {
-        // Ignora registros incompletos
+    if (dir.type !== "dir") continue;
+
+    try {
+      const content = await readFile(
+        `endpoints/${dir.name}/config.json`,
+      );
+
+      if (content) {
+        items.push(JSON.parse(content) as EndpointConfig);
       }
+    } catch {
+      // Ignora registros incompletos
     }
   }
 
@@ -101,7 +114,7 @@ async function atomicWrite(file: string, content: string) {
 
 async function saveConfig(config: EndpointConfig) {
   await writeFile(
-    `${endpointDir(config.id)}/config.json`,
+    `${endpointDir(config.name)}/config.json`,
     JSON.stringify(config, null, 2),
   );
 }
@@ -117,6 +130,56 @@ async function logRequest(entry: Record<string, unknown>) {
     console.error("Erro ao salvar log:", error);
   }
 }
+
+
+async function findEndpointDirectory(id: string): Promise<string> {
+  const dirs = await listDirectory("endpoints");
+
+  for (const dir of dirs) {
+    if (dir.type !== "dir") continue;
+
+    const content = await readFile(
+      `endpoints/${dir.name}/config.json`,
+    );
+
+    if (!content) continue;
+
+    const config = JSON.parse(content) as EndpointConfig;
+
+    if (config.id === id) {
+      return `endpoints/${dir.name}`;
+    }
+  }
+
+  throw new Error("Diretório do endpoint não encontrado");
+}
+
+
+async function copyEndpointDirectory(
+  sourceDirectory: string,
+  destinationDirectory: string,
+) {
+  const files = await listDirectory(sourceDirectory);
+
+  for (const file of files) {
+    const sourcePath = `${sourceDirectory}/${file.name}`;
+    const destinationPath = `${destinationDirectory}/${file.name}`;
+
+    if (file.type === "dir") {
+      await copyEndpointDirectory(sourcePath, destinationPath);
+      continue;
+    }
+
+    const content = await readFile(sourcePath);
+
+    if (content === null) {
+      throw new Error(`Não foi possível copiar: ${sourcePath}`);
+    }
+
+    await writeFile(destinationPath, content);
+  }
+}
+
 
 
 function normalizePath(value: string) {
@@ -352,7 +415,7 @@ app.post("/admin/endpoints", async (req, res, next) => {
       if (scenario === "timeout") continue;
 
       await atomicWrite(
-        `${endpointDir(id)}/${scenario}.json`,
+        `${endpointDir(req.body.name)}/${scenario}.json`,
         JSON.stringify((response as any).body ?? {}, null, 2),
       );
     }
